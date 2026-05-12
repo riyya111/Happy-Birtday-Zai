@@ -1,0 +1,406 @@
+:root {
+    --primary-color: #FFC107; /* Nailong Yellow */
+    --light-color: #FFE082; /* Soft Yellow */
+    --dark-color: #FF8F00; /* Nailong Orange */
+    --background: #FFF9E6; /* Cream */
+    --glass-bg: #ffffff; /* Solid white so JPG backgrounds blend perfectly */
+    --glass-border: rgba(255, 202, 40, 0.5);
+    --text-dark: #5D4037; /* Brownish text */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, var(--background) 0%, var(--light-color) 100%);
+    color: var(--text-dark);
+    height: 100vh;
+    overflow: hidden; /* Prevent overall page scrolling */
+    position: relative;
+}
+
+h1, h2, h3 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--dark-color);
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 3.5rem;
+    text-shadow: 2px 2px 4px rgba(255, 143, 0, 0.2);
+}
+
+h2 {
+    font-size: 2.5rem;
+}
+
+p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+/* Page Layout */
+.page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    overflow-y: auto; /* Allow scrolling inside the page if content is too tall */
+}
+
+.page.active {
+    display: flex;
+    animation: pageFadeIn 0.5s ease forwards;
+}
+
+@keyframes pageFadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Glassmorphism */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid var(--glass-border);
+    border-radius: 30px; /* More rounded for a chubby cute look */
+    max-width: 800px;
+    width: 90%;
+    margin: auto; /* Center it */
+    min-height: 450px;
+    height: auto;
+    max-height: 90vh; /* Don't let it overflow the screen */
+    box-shadow: 0 8px 32px 0 rgba(255, 193, 7, 0.3);
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Welcome Layout */
+.welcome-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    text-align: left;
+}
+
+@media (max-width: 768px) {
+    .welcome-layout {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+    }
+}
+
+.welcome-text {
+    flex: 1;
+}
+
+/* Mascot Image */
+.mascot-img {
+    width: 350px;
+    height: auto;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 25px;
+    border: 4px solid var(--primary-color);
+    box-shadow: 0 8px 25px rgba(255, 143, 0, 0.3);
+    animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+/* Next Button */
+.next-btn {
+    background: var(--dark-color);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    font-family: 'Fredoka', sans-serif;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 143, 0, 0.4);
+    transition: transform 0.2s ease, background 0.3s ease;
+    margin-top: 1rem;
+}
+
+.next-btn:hover {
+    transform: scale(1.05) translateY(-3px);
+    background: #FF6F00;
+}
+
+/* Animations */
+.bounce-in {
+    animation: bounceIn 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards;
+}
+
+.delay-1 { animation-delay: 0.5s; }
+.delay-2 { animation-delay: 1.5s; }
+.delay-3 { animation-delay: 2.5s; }
+
+@keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Game Section */
+.game-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    margin-top: 2rem;
+    border: 3px dashed var(--primary-color);
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(255, 224, 130, 0.2);
+}
+
+.catch-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.1s ease;
+    mix-blend-mode: multiply; /* Removes white background for sticker effect */
+}
+
+.catch-btn:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.hidden {
+    display: none !important;
+}
+
+#success-message {
+    margin-top: 2rem;
+    animation: fadeIn 0.5s ease forwards;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.success-img-wrapper {
+    margin: 1rem 0;
+    animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.success-img {
+    width: 200px;
+    height: auto;
+    mix-blend-mode: darken; /* Darken ensures the white background completely vanishes */
+    filter: contrast(1.1); /* Ensures the background is treated as pure white */
+}
+
+/* Flip Cards */
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.reason-card {
+    background-color: transparent;
+    width: 200px;
+    height: 200px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.reason-card.is-flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 25px;
+    padding: 1rem;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+}
+
+.card-front {
+    background: var(--primary-color);
+    color: var(--text-dark);
+    border: 3px solid var(--light-color);
+}
+
+.card-back {
+    background: white;
+    color: var(--dark-color);
+    transform: rotateY(180deg);
+    border: 3px solid var(--primary-color);
+    font-size: 1.1rem;
+}
+
+/* Long Message */
+.long-message {
+    text-align: left;
+    margin: 1.5rem auto;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.7);
+    border: 2px solid var(--light-color);
+    border-radius: 20px;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.long-message p {
+    font-size: 1.1rem;
+}
+
+/* Floating Elements Background */
+.floating-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.floating-item {
+    position: absolute;
+    bottom: -100px;
+    font-size: 30px; /* Size of the emoji */
+    animation: floatUp 12s linear infinite;
+    opacity: 0.7;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.8));
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(-20deg) scale(0.8);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-120vh) rotate(20deg) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Reel Theme for Page 4 */
+.reel-theme {
+    background-color: #ff85a2 !important; /* Soft pink instead of red */
+    background-image: none !important;
+    z-index: 100; /* Ensure it covers everything */
+    justify-content: flex-start;
+    padding-top: 3rem;
+    overflow-y: auto;
+}
+
+.reel-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 700px;
+    width: 90%;
+    margin: 0 auto;
+    padding-bottom: 3rem;
+}
+
+.reel-photo-wrapper {
+    position: relative;
+    padding: 10px;
+    padding-bottom: 35px; /* Polaroid style */
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    transform: rotate(-3deg);
+    margin-bottom: 2rem;
+    animation: bounceIn 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.reel-photo {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border: 1px solid #eee;
+}
+
+.reel-text {
+    font-family: 'Caveat', cursive;
+    color: #ffffff;
+    text-align: left;
+    margin-bottom: 2rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+.reel-text p {
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    line-height: 1.4;
+    animation: fadeIn 1s ease forwards;
+    opacity: 0;
+}
+
+/* Add delays to paragraphs so they fade in sequentially */
+.reel-text p:nth-child(1) { animation-delay: 0.5s; }
+.reel-text p:nth-child(2) { animation-delay: 1.5s; }
+.reel-text p:nth-child(3) { animation-delay: 2.5s; }
+
+.reel-btn {
+    background: white !important;
+    color: #d32f2f !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3) !important;
+}
+.reel-btn:hover {
+    background: #f0f0f0 !important;
+}

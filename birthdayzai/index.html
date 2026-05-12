@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Zai ❤️</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@500;700&family=Caveat:wght@500;700&family=Patrick+Hand&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="floating-elements" id="floating-elements"></div>
+
+    <!-- Page 1: Welcome -->
+    <section id="page1" class="page active">
+        <div class="glass-panel">
+            <div class="welcome-layout">
+                <img src="src/download1.jpg" alt="Nailong Mascot" class="mascot-img"
+                    onerror="this.style.display='none'">
+                <div class="welcome-text">
+                    <h1 class="bounce-in">Hi Zai! 💕</h1>
+                    <p class="fade-in delay-1">I made this just for you because you're special to me.</p>
+                    <p class="fade-in delay-2">(And because I wanted to do something a little cutesy and fun for you.)
+                    </p>
+                    <button class="next-btn fade-in delay-3" onclick="nextPage('page2')">Click to continue ➔</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 2: The Game -->
+    <section id="page2" class="page">
+        <div class="glass-panel">
+            <div id="game-intro">
+                <h2>Are you ready for your surprise?</h2>
+                <p>You just have to click the button below. Easy, right?</p>
+            </div>
+            <div class="game-container" id="game-container">
+                <img id="catch-btn" class="catch-btn sticker-btn" src="src/d.jpg" alt="Catch Me!">
+            </div>
+            <div id="success-message" class="hidden">
+                <h3>Yay! You caught it! </h3>
+                <div class="success-img-wrapper">
+                    <img src="src/jump.jpg" alt="Success Jump" class="success-img" onerror="this.style.display='none'">
+                </div>
+                <p>You're surprisingly fast... for someone so cute.</p>
+                <button class="next-btn" onclick="nextPage('page3')">Next ➔</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 3: Reasons -->
+    <section id="page3" class="page">
+        <div class="glass-panel">
+            <h2>A few reasons why you're amazing</h2>
+            <p>Click the cards to reveal!</p>
+            <div class="cards-container">
+                <div class="reason-card" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">Reason #1</div>
+                        <div class="card-back">You have the best smile! 😊</div>
+                    </div>
+                </div>
+                <div class="reason-card" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">Reason #2</div>
+                        <div class="card-back">You’re the best part of every day po.</div>
+                    </div>
+                </div>
+                <div class="reason-card" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">Reason #3</div>
+                        <div class="card-back">You're just... Zai. ❤️</div>
+                    </div>
+                </div>
+            </div>
+            <button class="next-btn fade-in delay-3" onclick="nextPage('page4')" style="margin-top: 2rem;">Read my
+                letter ➔</button>
+        </div>
+    </section>
+
+    <!-- Page 4: Reel Message & Picture -->
+    <section id="page4" class="page reel-theme">
+        <div class="reel-content">
+            <div class="reel-photo-wrapper">
+                <img src="src/s.jpg" alt="Zai" class="reel-photo" onerror="this.src='src/download.jpg'">
+            </div>
+
+            <div class="reel-text">
+                <p>Dear Zai,</p>
+                <p>I wanted to take a moment to write something special just for you. You are such an amazing person,
+                    and I cherish all the fun times we spend together. You always know exactly how to make me smile and
+                    laugh, especially when I'm having a rough day.</p>
+                <p>Thank you for being exactly who you are. Please don't ever change, because you are absolutely awesome
+                    just the way you are. I hope this little cutesy website made you smile today!</p>
+                <p>I'll make bawi ah, busy pa kase tayo po!</p>
+                <p>Have a nice day Zai! Enjoy your day ❤️</p>
+            </div>
+
+            <button class="next-btn reel-btn" onclick="nextPage('page1')">Back to start ↺</button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
